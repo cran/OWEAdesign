@@ -77,7 +77,10 @@ number of covariates (factor entries ignored). For example, with
 \code{step_sequence = list(c(1, 0.1, 0.01), c(0.5, 0.05, 0.005))} runs two
 stages with a different step per covariate. May be omitted (or
 \code{numeric(0)}) when every covariate is a factor. Omit when
-\code{candidate_set} is supplied.}
+\code{candidate_set} is supplied. A step should divide the range of its
+covariate: a grid starts at the lower end of the range and never leaves
+it, so with a step that does not divide the range the upper end is not a
+grid point (a warning says so).}
 
 \item{info_vector}{information-vector model, either \code{function(x)} or
 \code{function(x, theta)} returning the length-k vector \eqn{f}.}
@@ -254,8 +257,10 @@ and a user-supplied model function is differentiated by finite differences
 
 \item{init_levels}{number of equally spaced levels per continuous covariate
 of the coarse grid the continuous search starts from (default 3: the two
-ends and the midpoint; raised automatically if the grid would have fewer
-than \eqn{k + 1} points).}
+ends and the midpoint). It is raised automatically if the grid would have
+fewer than \eqn{k + 1} points, and then further until the grid carries a
+non-singular design for the model (a covariate with many model terms
+needs as many levels).}
 
 \item{init_points}{optional matrix of starting support points for the
 continuous search (one row per point, one column per covariate, factor

@@ -78,7 +78,7 @@
 #' @seealso \code{\link{compound_design}}, \code{\link{compound_criterion}},
 #'   \code{\link{exact_design}} (the single-criterion version).
 #' @examples
-#' f1 <-function(x, th) { q <- c(1, x[1]); e <- sum(q * th)
+#' f1 <- function(x, th) { q <- c(1, x[1]); e <- sum(q * th)
 #'                         (exp(e / 2) / (1 + exp(e))) * q }
 #' f2 <- function(x, th) { q <- c(1, x[1], x[1]^2); e <- sum(q * th)
 #'                         (exp(e / 2) / (1 + exp(e))) * q }
@@ -100,6 +100,8 @@ compound_exact_design <- function(n, components, alpha = NULL,
                                   snap_support = TRUE,
                                   max_iter = 100L, eps0 = 1e-6,
                                   accept_tol = 1e-9, verbose = FALSE) {
+  # one warning per call for a grid step that does not divide a range (grid.R)
+  .step_scope_begin(); on.exit(.step_scope_end(), add = TRUE)
   t_start <- proc.time()[3]
 
   n <- as.integer(round(n))

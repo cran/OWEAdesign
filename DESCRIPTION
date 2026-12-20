@@ -2,7 +2,7 @@ Package: OWEAdesign
 Type: Package
 Title: Optimal Weights Exchange Algorithm for Approximate Optimal
         Designs
-Version: 0.6.0
+Version: 0.6.1
 Authors@R: person("Min", "Yang", role = c("aut", "cre"),
                   email = "minyang.stat@gmail.com")
 Description: Finds D- and A-optimal approximate designs for linear, nonlinear
@@ -30,8 +30,8 @@ RoxygenNote: 7.3.2
 NeedsCompilation: yes
 URL: https://github.com/minyangstat-eng/OWEAdesign
 BugReports: https://github.com/minyangstat-eng/OWEAdesign/issues
-Packaged: 2026-11-09 23:23:43 UTC; myang2
+Packaged: 2026-12-20 02:18:35 UTC; myang2
 Author: Min Yang [aut, cre]
 Maintainer: Min Yang <minyang.stat@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-12-09 09:10:15 UTC
+Date/Publication: 2026-12-20 23:20:07 UTC
